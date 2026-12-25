@@ -191,23 +191,31 @@ abstract class BaseTestCaseORM extends BaseTestCase
     private function getMockAnnotatedConfig()
     {
         $config = $this->createMock(Configuration::class);
-        $config
-            ->expects($this->once())
-            ->method('getProxyDir')
-            ->willReturn(__DIR__.'/../../temp')
-        ;
+        // Symfony 8 removed LazyGhost, so use native lazy objects where available
+        if (\PHP_VERSION_ID >= 80400 && method_exists(Configuration::class, 'isNativeLazyObjectsEnabled')) {
+            $config
+                ->method('isNativeLazyObjectsEnabled')
+                ->willReturn(true)
+            ;
+        } else {
+            $config
+                ->expects($this->once())
+                ->method('getProxyDir')
+                ->willReturn(__DIR__.'/../../temp')
+            ;
 
-        $config
-            ->expects($this->once())
-            ->method('getProxyNamespace')
-            ->willReturn('Proxy')
-        ;
+            $config
+                ->expects($this->once())
+                ->method('getProxyNamespace')
+                ->willReturn('Proxy')
+            ;
 
-        $config
-            ->expects($this->once())
-            ->method('getAutoGenerateProxyClasses')
-            ->willReturn(1)
-        ;
+            $config
+                ->expects($this->once())
+                ->method('getAutoGenerateProxyClasses')
+                ->willReturn(1)
+            ;
+        }
 
         $metadata = $this->createMock(ClassMetadata::class);
         $factory = $this->createMock(ClassMetadataFactory::class);

@@ -22,24 +22,24 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "symfony/event-dispatcher-contracts": "^3.0"
+        "php": "^8.3",
+        "symfony/event-dispatcher-contracts": "^3.8"
     },
     "require-dev": {
         "ext-pdo_sqlite": "*",
         "doctrine/dbal": "^4.0",
         "doctrine/mongodb-odm": "^2.5.5",
         "doctrine/orm": "^3.0",
-        "doctrine/phpcr-odm": "^2.0",
+        "doctrine/phpcr-odm": "^3.0",
         "jackalope/jackalope-doctrine-dbal": "^2.0",
-        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.2",
+        "phpunit/phpunit": "^12.5 || ^13.5",
         "propel/propel1": "^1.7",
-        "ruflin/elastica": "^7.0",
-        "solarium/solarium": "^6.0",
-        "symfony/http-foundation": "^6.4.4 || ^7.4",
-        "symfony/http-kernel": "^6.4.4 || ^7.4",
-        "symfony/property-access": "^6.4.4 || ^7.4",
-        "symfony/var-exporter": "^6.4.4 || ^7.4"
+        "ruflin/elastica": "^9.1",
+        "solarium/solarium": "^7.0",
+        "symfony/http-foundation": "^7.4 || ^8.1",
+        "symfony/http-kernel": "^7.4 || ^8.1",
+        "symfony/property-access": "^7.4 || ^8.1",
+        "symfony/var-exporter": "^7.4 || ^8.1"
     },
     "suggest": {
         "doctrine/common": "to allow usage pagination with Doctrine ArrayCollection",
