@@ -12,7 +12,7 @@ on:
 
 jobs:
     phpstan:
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         name: PHPStan
         steps:
             - name: Checkout
@@ -25,7 +25,7 @@ jobs:
               with:
                   args: analyse
     cs-fixer:
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         name: PHP-CS-Fixer
         steps:
             - name: Checkout
@@ -35,20 +35,20 @@ jobs:
               with:
                 args: --diff --dry-run
     tests:
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         strategy:
             fail-fast: false
             matrix:
                 include:
                     - description: 'Lowest'
-                      php: '8.2'
-                      dependencies: lowest
-                    - description: '8.3'
                       php: '8.3'
+                      dependencies: lowest
                     - description: '8.4'
                       php: '8.4'
                     - description: '8.5'
                       php: '8.5'
+                    - description: '8.6'
+                      php: '8.6'
         name: PHP ${{ matrix.php }} tests (${{ matrix.description }})
         steps:
             - name: Checkout

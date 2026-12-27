@@ -9,7 +9,7 @@ fancy paginator component
 
 ## Running unit tests
 
-PHPUnit 11+ is required.
+PHPUnit 12+ is required.
 To setup and run tests follow these steps:
 
 - go to the root directory of components
